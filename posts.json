@@ -10,5 +10,25 @@
     "account": "vintage_film_archive",
     "lastError": ""
   },
-  "posts": []
+  "posts": [
+    {
+      "id": "mx46qqhmnp3ym",
+      "createdAt": "2026-12-01T04:18:29.479Z",
+      "jitter": -0.038,
+      "status": "queue",
+      "mode": "exact",
+      "exact": "2026-11-30T23:20",
+      "caption": "This is a test. ",
+      "media": [
+        {
+          "path": "media/mx46qqhmnp3ym-1-l73m7.jpg",
+          "type": "image",
+          "w": 1080,
+          "h": 1350
+        }
+      ],
+      "error": null,
+      "failedAt": null
+    }
+  ]
 }
