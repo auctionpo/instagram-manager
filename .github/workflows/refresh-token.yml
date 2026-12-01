@@ -1,6 +1,6 @@
 name: Refresh Instagram key
 
-# Instagram keys last 60 days. This renews it every Monday so it never runs out.
+# Older Instagram keys last 60 days; this renews them every Monday. Keys from new Meta apps ("Unified login") never expire, and this job just confirms that.
 on:
   schedule:
     - cron: '17 13 * * 1'
@@ -19,6 +19,10 @@ jobs:
           resp=$(curl -sS "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$IG_ACCESS_TOKEN")
           new=$(echo "$resp" | jq -r '.access_token // empty')
           if [ -z "$new" ]; then
+            # Keys from "Unified login" (all new Meta apps) never expire and can't be renewed — nothing to do.
+            if curl -sf "https://graph.facebook.com/v26.0/me/assigned_instagram_accounts?access_token=$IG_ACCESS_TOKEN" >/dev/null; then
+              echo "This Instagram key doesn't expire — no renewal needed."; exit 0
+            fi
             echo "::error::Instagram refused to renew the key: $(echo "$resp" | jq -r '.error.message // "unknown error"')"
             exit 1
           fi
