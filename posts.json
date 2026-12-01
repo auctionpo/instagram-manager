@@ -1,8 +1,14 @@
 {
   "settings": {
     "timezone": "America/New_York",
-    "interval": { "time": "15:30", "window": 10 }
+    "interval": {
+      "time": "15:30",
+      "window": 10
+    }
   },
-  "system": { "account": "", "lastError": "" },
+  "system": {
+    "account": "",
+    "lastError": "No Instagram key yet — use ACCOUNT to add one"
+  },
   "posts": []
 }
