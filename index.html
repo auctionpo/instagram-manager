@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1399">
+<title>Instagram Manager</title>
+<link rel="preload" href="fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<i class="divider"></i>
+<div class="app" id="app">
+
+  <!-- ============ LEFT: EDITOR (positions from Figma, frame-relative) ============ -->
+  <aside class="editor">
+    <div class="title"><span class="du">INSTAGRAM</span><span class="du">MANAGER</span></div>
+    <div class="account"><button id="btnAccount" class="du acc-btn" title="Account settings">ACCOUNT:</button><a id="account" class="du" target="_blank" rel="noopener">—</a></div>
+    <button id="btnNew" class="plus" title="New post" aria-label="New post">
+      <svg width="39" height="39" viewBox="0 0 39 39"><rect y="19.0919" width="27" height="27" transform="rotate(-45 0 19.0919)" fill="#0095FF"/><line x1="19" y1="12" x2="19" y2="26" stroke-width="2" stroke="#000"/><line x1="26" y1="19" x2="12" y2="19" stroke-width="2" stroke="#000"/></svg>
+    </button>
+    <div id="sysError" class="sys-error" hidden></div>
+    <i class="rule r1"></i>
+    <button id="btnClearPublished" class="u sb clear-pub">CLEAR PUBLISHED</button><i class="x x-pub"></i>
+    <button id="btnHoldAll" class="u sb hold-all">HOLD ALL</button>
+    <button id="btnClearAll" class="u sb clear-all">CLEAR ALL</button><i class="x x-all"></i>
+    <i class="rule r2"></i>
+
+    <span id="editLabel" class="sb edit-label">NEW</span>
+    <span class="sb sel-label">SELECT STATUS:</span>
+    <button data-status="queue" class="st-opt st-queue">QUEUE</button><i class="dot yellow st-dot-q"></i>
+    <button data-status="hold" class="st-opt st-hold">HOLD</button><i class="dot red st-dot-h"></i>
+    <button id="btnCommit" class="u sb commit">COMMIT</button>
+
+    <div class="trow" id="rowExact">
+      <button class="radio" data-mode="exact" aria-label="Set date and time"></button>
+      <button class="sb tlabel" id="exactLabel">SET DATE / TIME</button><i class="tri tri-exact"></i>
+      <button id="exactValue" class="tvalue">—</button>
+    </div>
+    <div class="trow" id="rowInterval">
+      <button class="radio" data-mode="interval" aria-label="Daily interval"></button>
+      <button class="sb tlabel" id="intervalLabel">DAILY INTERVAL</button><i class="tri tri-interval"></i>
+      <button id="intervalTime" class="tvalue">≈15:30</button>
+      <span class="sb wlabel">WINDOW</span>
+      <span class="window"><button id="winDown" class="xb">←</button> <span id="winValue">±5 MIN</span> <button id="winUp" class="xb">→</button></span>
+    </div>
+
+    <label class="sb text-label" for="caption">TEXT:</label>
+    <div class="textwrap">
+      <textarea id="caption" spellcheck="true"></textarea>
+      <span id="capCount" class="count">2200</span>
+    </div>
+
+    <button id="btnLoad" class="u sb load">LOAD IMAGES</button><i class="tri tri-load"></i>
+    <span id="mediaCounter" class="media-counter">0/0</span>
+    <button id="btnClearMedia" class="u sb clear-media">CLEAR</button>
+    <input type="file" id="fileInput" multiple accept="image/*,video/mp4,video/quicktime" hidden>
+    <button class="big-arrow left" id="prevMedia">←</button>
+    <div id="preview" class="preview" title="Click to open the image editor"></div>
+    <button class="big-arrow right" id="nextMedia">→</button>
+    <div id="thumbs" class="thumbs"></div>
+
+    <!-- date / time picker (built by app.js) -->
+    <div id="dtp" class="panel dtp" hidden></div>
+
+    <!-- account settings -->
+    <div id="accPanel" class="panel acc-panel" hidden>
+      <div class="ap-head"><span class="ap-title">ACCOUNT</span><button id="accClose" class="ap-close" aria-label="Close"><i class="x"></i></button></div>
+      <div class="ap-row"><span class="sb">CONNECTED:</span> <a id="apHandle" class="du blue-l" target="_blank" rel="noopener">—</a></div>
+      <div class="ap-row"><span class="sb">STATUS:</span> <i id="apDot" class="dot green inl"></i> <span id="apStatus">OK</span></div>
+      <i class="ap-rule"></i>
+      <div class="ap-row sb">CHANGE ACCOUNT</div>
+      <div class="ap-step"><span class="n">1.</span><span><a class="u sb rel" href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">OPEN META FOR DEVELOPERS ↗</a><br>Log in with the Instagram account you want to post to, then generate and copy its key (SETUP.md, step 4).</span></div>
+      <div class="ap-step"><span class="n">2.</span><span>PASTE THE KEY:<input id="apKey" type="password" autocomplete="off" spellcheck="false" placeholder="IGAA…"></span></div>
+      <div class="ap-actions"><span id="apMsg" class="ap-msg"></span><button id="apSave" class="u sb rel commit-c">SAVE</button></div>
+      <i class="ap-rule"></i>
+      <div class="ap-row ap-gh"><span><span class="sb">GITHUB:</span> <span id="apRepo">—</span></span><button id="apDisconnect" class="u sb rel" title="Forget the GitHub key in this browser">DISCONNECT</button></div>
+    </div>
+  </aside>
+
+
+  <!-- ============ RIGHT: QUEUE ============ -->
+  <nav class="tabs" id="tabs">
+    <button class="du" data-tab="queue">QUEUE</button>
+    <button class="du" data-tab="hold">HOLD</button>
+    <button class="du" data-tab="live">LIVE</button>
+    <button class="du" data-tab="failed">FAILED</button>
+    <button class="du" data-tab="all">ALL</button>
+  </nav>
+  <main id="list" class="list"></main>
+  <div id="empty" class="empty" hidden>NOTHING HERE YET</div>
+</div>
+
+<!-- ============ IMAGE EDITOR POPUP ============ -->
+<div id="popup" class="overlay" hidden>
+  <div class="popup">
+    <div id="stage" class="stage"><canvas id="stageCanvas"></canvas><div id="stageNote" class="stage-note" hidden></div></div>
+    <div class="pbar">
+      <span class="pl canvas-l">CANVAS</span>
+      <i class="shape wide"></i>
+      <div class="slider" id="canvasSlider" style="left:93px"><i class="track"></i><i class="knob"></i></div>
+      <i class="shape tall"></i>
+      <span class="pl size-l">IMAGE SIZE</span>
+      <div class="slider" id="sizeSlider" style="left:273px"><i class="track"></i><i class="knob"></i></div>
+      <button id="fitCanvas" class="u sb fit-c">FIT TO CANVAS</button>
+      <button id="fitImage" class="u sb fit-i">FIT TO IMAGE</button>
+      <button id="popPrev" class="big-arrow pprev">←</button>
+      <span id="popCount" class="sb pcount">1/1</span>
+      <button id="popNext" class="big-arrow pnext">→</button>
+      <button id="popOk" class="u sb pok">OK</button>
+    </div>
+    <div class="picker">
+      <button class="swatch white" data-color="#ffffff" title="White"></button>
+      <button class="swatch black" data-color="#000000" title="Black"></button>
+      <canvas id="gradient" width="181" height="65"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONNECT ============ -->
+<div id="connect" class="overlay dim" hidden>
+  <div class="dialog">
+    <div class="title-d">CONNECT TO GITHUB</div>
+    <p>The manager saves your queue and images to your GitHub repository. Your key stays in this browser only.</p>
+    <label>REPOSITORY (owner/name)<input id="cfgRepo" placeholder="opeter/instagram-manager"></label>
+    <label>BRANCH<input id="cfgBranch" value="main"></label>
+    <label>GITHUB KEY (fine-grained token)<input id="cfgToken" type="password" placeholder="github_pat_…"></label>
+    <div id="cfgMsg" class="msg" hidden></div>
+    <div class="drow">
+      <button id="cfgDemo" class="u sb">TRY DEMO (NOTHING IS SAVED)</button>
+      <button id="cfgSave" class="u sb commit-c">CONNECT</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

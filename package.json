@@ -1,0 +1,6 @@
+{
+  "name": "instagram-manager",
+  "private": true,
+  "type": "module",
+  "description": "Queue and schedule Instagram posts from a GitHub repo"
+}

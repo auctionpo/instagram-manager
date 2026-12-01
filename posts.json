@@ -1,0 +1,8 @@
+{
+  "settings": {
+    "timezone": "America/New_York",
+    "interval": { "time": "15:30", "window": 10 }
+  },
+  "system": { "account": "", "lastError": "" },
+  "posts": []
+}
