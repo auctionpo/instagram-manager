@@ -11,7 +11,13 @@ import { duePosts } from '../schedule.js';
 
 const FILE = new URL('../posts.json', import.meta.url);
 const RESULTS = process.env.RESULTS_FILE || '/tmp/publish-results.json';
-const API = `https://graph.instagram.com/${process.env.IG_API_VERSION || 'v26.0'}`;
+const VER = process.env.IG_API_VERSION || 'v26.0';
+// Two kinds of Instagram key exist:
+//  - "Unified login" (all Meta apps created since late Oct 2026): a business system-user key, used on graph.facebook.com
+//  - "Instagram login" (older apps): an Instagram user key, used on graph.instagram.com
+// The poster works out which one it was given.
+const HOSTS = { unified: `https://graph.facebook.com/${VER}`, instagram: `https://graph.instagram.com/${VER}` };
+let API = HOSTS.unified;
 const TOKEN = process.env.IG_ACCESS_TOKEN || '';
 const DRY = process.env.DRY_RUN === '1';
 const MAX_PER_RUN = 3;
@@ -24,6 +30,33 @@ class IgError extends Error {
   constructor(msg, code) { super(msg); this.code = code; }
 }
 class NotReady extends Error {}
+
+/** Finds the Instagram account the key belongs to, and which Meta address to use. */
+async function whichAccount(preferred) {
+  // Unified-login key: list the Instagram accounts shared with it
+  API = HOSTS.unified;
+  try {
+    const r = await ig('GET', '/me/assigned_instagram_accounts', { fields: 'id,username' });
+    const list = r.data || [];
+    if (list.length) {
+      const pick = list.find((a) => preferred && a.username?.toLowerCase() === preferred.toLowerCase()) || list[0];
+      console.log(`Unified-login key → @${pick.username} (${list.length} account(s) shared)`);
+      return pick;
+    }
+    throw new Error('No Instagram account is shared with this key — add it to the business portfolio and generate the key again');
+  } catch (e) {
+    if (/No Instagram account is shared/.test(e.message)) throw e;
+  }
+  // Instagram-login key (older apps)
+  API = HOSTS.instagram;
+  try {
+    const me = await ig('GET', '/me', { fields: 'user_id,username' });
+    console.log(`Instagram-login key → @${me.username}`);
+    return { id: me.user_id || me.id, username: me.username };
+  } catch {
+    throw new Error('Instagram key not accepted — use ACCOUNT to add a new one');
+  }
+}
 
 function pagesBase() {
   if (process.env.PAGES_URL) return process.env.PAGES_URL.replace(/\/?$/, '/');
@@ -137,12 +170,12 @@ async function main() {
   } else {
     let igId = null;
     try { // the key decides the account, so switching keys switches accounts
-      const me = await ig('GET', '/me', { fields: 'user_id,username' });
-      igId = me.user_id || me.id;
-      results.system.account = me.username || data.system.account || '';
+      const acct = await whichAccount(data.system.account);
+      igId = acct.id;
+      results.system.account = acct.username || data.system.account || '';
       results.system.lastError = '';
     } catch (e) {
-      results.system.lastError = 'Instagram key not accepted — use ACCOUNT to add a new one';
+      results.system.lastError = e.message || 'Instagram key not accepted — use ACCOUNT to add a new one';
       igId = null;
     }
 
