@@ -1,0 +1,34 @@
+name: Refresh Instagram key
+
+# Instagram keys last 60 days. This renews it every Monday so it never runs out.
+on:
+  schedule:
+    - cron: '17 13 * * 1'
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Renew key
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ]; then echo "::error::IG_ACCESS_TOKEN secret is missing"; exit 1; fi
+          resp=$(curl -sS "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$IG_ACCESS_TOKEN")
+          new=$(echo "$resp" | jq -r '.access_token // empty')
+          if [ -z "$new" ]; then
+            echo "::error::Instagram refused to renew the key: $(echo "$resp" | jq -r '.error.message // "unknown error"')"
+            exit 1
+          fi
+          echo "::add-mask::$new"
+          echo "Key renewed — valid for $(( $(echo "$resp" | jq -r '.expires_in') / 86400 )) more days."
+          if [ "$new" != "$IG_ACCESS_TOKEN" ]; then
+            if [ -n "$GH_PAT" ]; then
+              echo "$new" | GH_TOKEN="$GH_PAT" gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY"
+              echo "Stored the new key."
+            else
+              echo "::warning::Instagram issued a new key string, but GH_PAT is not set so it could not be saved. See SETUP.md step 6."
+            fi
+          fi
