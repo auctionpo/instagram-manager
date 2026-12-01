@@ -28,7 +28,8 @@
         }
       ],
       "error": null,
-      "failedAt": null
+      "failedAt": null,
+      "publishNow": true
     }
   ]
 }
