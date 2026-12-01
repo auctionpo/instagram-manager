@@ -1,0 +1,46 @@
+name: Publish to Instagram
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'   # checks the queue every 10 minutes (GitHub may start it a few minutes late)
+  workflow_dispatch:          # lets PUBLISH NOW start it right away
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Publish due posts
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PAGES_URL: ${{ vars.PAGES_URL }}
+        run: node scripts/publish.js
+
+      - name: Save statuses
+        run: |
+          git config user.name "instagram-manager"
+          git config user.email "instagram-manager@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git add posts.json
+            if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
+            git commit -m "Publisher: update post statuses"
+            if git push; then exit 0; fi
+            echo "Someone saved at the same time — retrying on top of their change."
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard "origin/$GITHUB_REF_NAME"
+            node scripts/publish.js --apply /tmp/publish-results.json
+          done
+          exit 1
