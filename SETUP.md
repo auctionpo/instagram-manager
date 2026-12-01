@@ -34,13 +34,17 @@ After a minute or two, the page shows your link: `https://YOUR-GITHUB-NAME.githu
 
 ## 4. Get an Instagram key (Meta developer app)
 
-1. Go to **developers.facebook.com** and log in with Facebook. Accept the developer terms if asked.
-2. **My Apps → Create app**.
-   - Use case: choose the Instagram one (**"Manage messaging & content on Instagram"**).
-   - Name it anything, e.g. "My IG Manager". Create it.
-3. In the app's dashboard, open **Instagram → API setup with Instagram login**.
-4. Under **Generate access tokens**, click **Add account** and log in to the Instagram account you want to post to. Allow the permissions it asks for, especially content publishing.
-5. Click **Generate token** next to that account and **copy the long text**. That's your Instagram key. Keep it handy for step 6.
+Meta changed this in late October 2026: new apps use **"API setup with Unified login"**. (Older guides mention "API setup with Instagram login", which new apps no longer have.) You need a Facebook login for developers.facebook.com; any Facebook account works, even one tied to a different Instagram.
+
+1. **Create the app:** developers.facebook.com → **My Apps → Create App** → name + email → **Next** → use case **Manage messaging & content on Instagram** → **Next** → business portfolio: pick yours or **I don't want to connect a business portfolio yet** → **Create app**.
+2. **Permissions:** **Use cases → Customize** (Instagram) → **Permissions and features** → click **Add** next to **instagram_basic** and **instagram_content_publish**. (Skip the `instagram_business_…` ones; they belong to the old setup.)
+3. **Business portfolio** (free, no verification): if **API setup with Unified login** is missing from the left menu, click **Business portfolio → Create new account** and fill in a name, your name and an email.
+4. **Put your Instagram in the portfolio:** business.facebook.com → choose your portfolio (top left) → **Settings → Business settings → Accounts → Instagram accounts → + Add** → log in with the account you'll post to.
+5. **Configuration:** in the app, **API setup with Unified login → 1. Configure your app → Create new configuration** → keep the defaults → **Create from template**.
+6. **Tester:** **2. Generate access tokens → Add account → Instagram Tester** → add your account. Accept on instagram.com (desktop browser): **Settings → Website permissions → Apps and websites → Tester invites → Accept**.
+7. **Key:** refresh the app page → **Generate token** next to your account → **Continue with Instagram** → select your portfolio and Instagram account (skip ad accounts) → copy the key. **Meta shows it only once**; if you lose it, generate a new one.
+
+This key doesn't expire by default. It stops working only if the app or the Instagram account is removed from the portfolio; then generate a new one and paste it under ACCOUNT.
 
 ## 5. Create a GitHub key for the editor page
 
@@ -66,9 +70,9 @@ The key stays in that browser only. Do this once per browser or computer you use
 1. In the editor, click **ACCOUNT:** (top left).
 2. Paste the Instagram key from step 4 into **PASTE THE KEY** and click **SAVE**.
    The editor checks which Instagram account the key belongs to and stores it encrypted in GitHub. It's never visible in the code or to visitors.
-3. **Let the key renew itself (recommended):** repo → **Settings → Secrets and variables → Actions → New repository secret**, name it `GH_PAT`, and paste the **same GitHub key from step 5**. A weekly action uses it to keep the Instagram key from expiring.
+3. **Only for older keys (apps created before late Oct 2026):** those expire after 60 days. To have them renew themselves, add a repository secret named `GH_PAT` (repo → **Settings → Secrets and variables → Actions → New repository secret**) containing the **same GitHub key from step 5**. Keys from new apps never expire, so you can skip this.
 
-**Switching to a different Instagram account later:** repeat step 4 for the other account (log in with it at step 4.4), then **ACCOUNT → PASTE THE KEY → SAVE**. The next post goes to the new account.
+**Switching to a different Instagram account later:** add the other account to the portfolio and as a tester (steps 4.4 and 4.6), generate its key (4.7), then **ACCOUNT → PASTE THE KEY → SAVE**. The next post goes to the new account.
 
 ## 7. Test it
 
@@ -76,9 +80,18 @@ The key stays in that browser only. Do this once per browser or computer you use
 2. Click **Publish to Instagram → Run workflow**. After it finishes (green check), refresh your editor page: **ACCOUNT** shows @yourname and its status is **OK**.
    - Red text under the header means something needs fixing. It tells you what (usually the Instagram key: add a fresh one under ACCOUNT).
 3. Make a test post: set it to **HOLD**, COMMIT, then click **PUBLISH NOW** on it. It should appear on Instagram within a couple of minutes, and the card turns **LIVE** with a **PUBLISHED** link.
-4. Tomorrow (Instagram only renews keys that are at least a day old): **Actions → Refresh Instagram key → Run workflow**, to check the renewal works.
+4. Optional: **Actions → Refresh Instagram key → Run workflow**. For new keys it simply reports that the key doesn't expire.
 
 ---
+
+## Hosting the page on your own site instead (optional)
+
+The editor page can live on any regular web host you upload files to by FTP, while GitHub keeps storing the queue and doing the posting:
+
+1. Do steps 1–5 above (GitHub Pages must stay on: Instagram downloads the images from it).
+2. Upload `index.html`, `style.css`, `app.js`, `schedule.js`, `sealedbox.js` and the `fonts` folder to a folder on your site.
+3. Open that page. Under **CONNECT TO GITHUB** type the repository as `owner/name` (it can't be guessed outside github.io), branch `main`, and your GitHub key.
+4. Click **ACCOUNT:** and paste your Instagram key, if you haven't already.
 
 ## Good to know
 

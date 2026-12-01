@@ -69,8 +69,8 @@
       <div class="ap-row"><span class="sb">STATUS:</span> <i id="apDot" class="dot green inl"></i> <span id="apStatus">OK</span></div>
       <i class="ap-rule"></i>
       <div class="ap-row sb">CHANGE ACCOUNT</div>
-      <div class="ap-step"><span class="n">1.</span><span><a class="u sb rel" href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">OPEN META FOR DEVELOPERS ↗</a><br>Log in with the Instagram account you want to post to, then generate and copy its key (SETUP.md, step 4).</span></div>
-      <div class="ap-step"><span class="n">2.</span><span>PASTE THE KEY:<input id="apKey" type="password" autocomplete="off" spellcheck="false" placeholder="IGAA…"></span></div>
+      <div class="ap-step"><span class="n">1.</span><span><a class="u sb rel" href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">OPEN META FOR DEVELOPERS ↗</a><br>Open your app → API setup with Unified login → Generate token for the account you want to post to, and copy the key (SETUP.md, step 4).</span></div>
+      <div class="ap-step"><span class="n">2.</span><span>PASTE THE KEY:<input id="apKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the key…"></span></div>
       <div class="ap-actions"><span id="apMsg" class="ap-msg"></span><button id="apSave" class="u sb rel commit-c">SAVE</button></div>
       <i class="ap-rule"></i>
       <div class="ap-row ap-gh"><span><span class="sb">GITHUB:</span> <span id="apRepo">—</span></span><button id="apDisconnect" class="u sb rel" title="Forget the GitHub key in this browser">DISCONNECT</button></div>
@@ -88,6 +88,29 @@
   </nav>
   <main id="list" class="list"></main>
   <div id="empty" class="empty" hidden>NOTHING HERE YET</div>
+  <div id="install" class="install" hidden>
+    <section>
+      <h3 class="u">INSTALL ON GITHUB (FREE)</h3>
+      <ol>
+        <li><span>Create a <code>public</code> repository on github.com and upload every file from instagram-manager.zip, including the hidden <code>.github</code> folder.</span></li>
+        <li><span>Repository → Settings → Pages → Deploy from a branch: <code>main</code>, folder <code>/ (root)</code>.</span></li>
+        <li><span>Create a fine-grained GitHub key for that repository with Contents, Actions and Secrets set to <code>Read and write</code>.</span></li>
+        <li><span>Open <code>https://YOUR-NAME.github.io/REPOSITORY/</code> and connect with the key.</span></li>
+        <li><span>Click <code>ACCOUNT:</code> and paste your Instagram key from Meta for Developers (your app → API setup with Unified login → Generate token).</span></li>
+        <li><span>Only for Instagram keys from older Meta apps: save the same GitHub key as the repository secret <code>GH_PAT</code> so the key renews itself.</span></li>
+      </ol>
+    </section>
+    <section>
+      <h3 class="u">INSTALL ON YOUR OWN HOSTING</h3>
+      <p>This page can live on any web host you upload files to (FTP). GitHub still stores the queue and images and does the posting, so do steps 1–3 above first.</p>
+      <ol>
+        <li><span>Upload <code>index.html</code>, <code>style.css</code>, <code>app.js</code>, <code>schedule.js</code>, <code>sealedbox.js</code> and the <code>fonts</code> folder to a folder on your site.</span></li>
+        <li><span>Open that page and connect: repository <code>owner/name</code>, branch <code>main</code>, and the GitHub key.</span></li>
+        <li><span>Click <code>ACCOUNT:</code> and paste your Instagram key.</span></li>
+      </ol>
+    </section>
+    <p class="note">Step-by-step details are in SETUP.md. These instructions disappear once the first post is in the queue.</p>
+  </div>
 </div>
 
 <!-- ============ IMAGE EDITOR POPUP ============ -->

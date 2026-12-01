@@ -333,6 +333,7 @@ function renderList() {
   });
   const list = $('list'); list.innerHTML = '';
   $('empty').hidden = rows.length > 0;
+  $('install').hidden = data.posts.length > 0; // first-run instructions, only while the queue is empty
   for (const p of rows) list.appendChild(card(p, sched[p.id]));
 }
 
@@ -926,12 +927,20 @@ $('apSave').onclick = async () => {
   let username = '';
   if (store.demo) username = 'new_account';
   else {
-    try { // ask Instagram which account the key belongs to
-      const r = await fetch(`https://graph.instagram.com/v26.0/me?fields=user_id,username&access_token=${encodeURIComponent(key)}`);
-      const j = await r.json();
-      if (!r.ok || j.error) { msg.textContent = 'INSTAGRAM DID NOT ACCEPT THIS KEY. COPY IT AGAIN?'; return; }
-      username = j.username || '';
-    } catch { /* the browser couldn't reach Instagram directly — the poster will confirm the account */ }
+    try { // ask Meta which Instagram account the key belongs to (new "Unified login" keys first, then older Instagram-login keys)
+      const k = encodeURIComponent(key);
+      let r = await fetch(`https://graph.facebook.com/v26.0/me/assigned_instagram_accounts?fields=id,username&access_token=${k}`);
+      let j = await r.json();
+      if (r.ok && !j.error) {
+        if (!(j.data || []).length) { msg.textContent = 'THIS KEY HAS NO INSTAGRAM ACCOUNT. ADD THE ACCOUNT TO YOUR BUSINESS PORTFOLIO AND GENERATE THE KEY AGAIN.'; return; }
+        username = j.data[0].username || '';
+      } else {
+        r = await fetch(`https://graph.instagram.com/v26.0/me?fields=user_id,username&access_token=${k}`);
+        j = await r.json();
+        if (!r.ok || j.error) { msg.textContent = 'META DID NOT ACCEPT THIS KEY. COPY IT AGAIN?'; return; }
+        username = j.username || '';
+      }
+    } catch { /* the browser couldn't reach Meta directly — the poster will confirm the account */ }
     try { // store it as the encrypted GitHub secret the poster reads
       msg.textContent = 'SAVING…';
       const { sealToBase64 } = await import('./sealedbox.js');
