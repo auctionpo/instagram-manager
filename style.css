@@ -18,7 +18,7 @@
   --green: #00bf56;
   --commit: #00a64b;
   --red: #ff2b00;
-  --yellow: #ffd000;
+  --yellow: #f7ff00;
   --chip: #e7e7e7;
 }
 * { box-sizing: border-box; }
@@ -269,3 +269,15 @@ textarea::-webkit-scrollbar-thumb { background: #a2a2a2; border-radius: 0; }
 .ap-gh > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ap-gh button { flex: none; }
 .commit-c { color: var(--commit); }
+
+/* ---------- first-run install instructions (only while the queue is empty) ---------- */
+.install { left: 507px; top: 160px; width: 560px; line-height: 20px; }
+.install[hidden] { display: none; }
+.install h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; position: relative; display: inline-block; }
+.install section + section { margin-top: 26px; }
+.install p { margin: 0 0 6px; }
+.install ol { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.install li { counter-increment: s; display: grid; grid-template-columns: 18px 1fr; }
+.install li::before { content: counter(s) "."; }
+.install code { font: inherit; font-weight: 600; }
+.install .note { margin-top: 26px; color: var(--grey); }
