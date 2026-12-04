@@ -12,29 +12,6 @@
   },
   "posts": [
     {
-      "id": "mx46qqhmnp3ym",
-      "createdAt": "2026-12-01T04:18:29.479Z",
-      "jitter": -0.038,
-      "status": "live",
-      "mode": "exact",
-      "exact": "2026-11-30T23:20",
-      "caption": "This is a test. ",
-      "media": [
-        {
-          "path": "media/mx46qqhmnp3ym-1-l73m7.jpg",
-          "type": "image",
-          "w": 1080,
-          "h": 1350
-        }
-      ],
-      "error": null,
-      "failedAt": null,
-      "publishNow": false,
-      "publishedAt": "2026-12-01T04:27:00.339Z",
-      "permalink": "https://www.instagram.com/p/DgZHnJ9kv8-/",
-      "igMediaId": "18114368411232064"
-    },
-    {
       "id": "mx46eb029zoq9",
       "createdAt": "2026-12-04T00:11:21.112Z",
       "jitter": -0.376,
