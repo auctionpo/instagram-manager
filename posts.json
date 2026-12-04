@@ -15,7 +15,7 @@
       "id": "mx88dk0armp9e",
       "createdAt": "2026-12-04T00:15:19.713Z",
       "jitter": 0.702,
-      "status": "queue",
+      "status": "live",
       "mode": "interval",
       "exact": "",
       "caption": "ooof test 3 yeah",
@@ -28,7 +28,11 @@
         }
       ],
       "error": null,
-      "failedAt": null
+      "failedAt": null,
+      "publishNow": false,
+      "publishedAt": "2026-12-04T15:09:50.476Z",
+      "permalink": "https://www.instagram.com/p/Dgh_jsTjSib/",
+      "igMediaId": "17916564939578965"
     }
   ]
 }
