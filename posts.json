@@ -12,35 +12,6 @@
   },
   "posts": [
     {
-      "id": "mx88ail266i40",
-      "createdAt": "2026-12-04T00:12:52.745Z",
-      "jitter": -0.506,
-      "status": "live",
-      "mode": "exact",
-      "exact": "2026-12-03T20:00",
-      "caption": "",
-      "media": [
-        {
-          "path": "media/mx88ail266i40-1-8q75j.jpg",
-          "type": "image",
-          "w": 1080,
-          "h": 1347
-        },
-        {
-          "path": "media/mx88ail266i40-2-7mrco.jpg",
-          "type": "image",
-          "w": 1080,
-          "h": 1347
-        }
-      ],
-      "error": null,
-      "failedAt": null,
-      "publishNow": false,
-      "publishedAt": "2026-12-04T02:20:26.317Z",
-      "permalink": "https://www.instagram.com/p/DggngmxjfCZ/",
-      "igMediaId": "18652031806034429"
-    },
-    {
       "id": "mx88dk0armp9e",
       "createdAt": "2026-12-04T00:15:19.713Z",
       "jitter": 0.702,
