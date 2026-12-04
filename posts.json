@@ -59,8 +59,8 @@
       "createdAt": "2026-12-04T00:12:52.745Z",
       "jitter": -0.506,
       "status": "queue",
-      "mode": "interval",
-      "exact": "",
+      "mode": "exact",
+      "exact": "2026-12-03T20:00",
       "caption": "",
       "media": [
         {
