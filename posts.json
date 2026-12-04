@@ -38,7 +38,7 @@
       "id": "mx46eb029zoq9",
       "createdAt": "2026-12-04T00:11:21.112Z",
       "jitter": -0.376,
-      "status": "queue",
+      "status": "live",
       "mode": "exact",
       "exact": "2026-12-03T19:25",
       "caption": "Video Test",
@@ -52,13 +52,17 @@
         }
       ],
       "error": null,
-      "failedAt": null
+      "failedAt": null,
+      "publishNow": false,
+      "publishedAt": "2026-12-04T02:19:56.846Z",
+      "permalink": "https://www.instagram.com/reel/DggnbTkqMrz/",
+      "igMediaId": "17980615539154777"
     },
     {
       "id": "mx88ail266i40",
       "createdAt": "2026-12-04T00:12:52.745Z",
       "jitter": -0.506,
-      "status": "queue",
+      "status": "live",
       "mode": "exact",
       "exact": "2026-12-03T20:00",
       "caption": "",
@@ -77,7 +81,11 @@
         }
       ],
       "error": null,
-      "failedAt": null
+      "failedAt": null,
+      "publishNow": false,
+      "publishedAt": "2026-12-04T02:20:26.317Z",
+      "permalink": "https://www.instagram.com/p/DggngmxjfCZ/",
+      "igMediaId": "18652031806034429"
     },
     {
       "id": "mx88dk0armp9e",
