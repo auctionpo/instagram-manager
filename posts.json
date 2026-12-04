@@ -12,30 +12,6 @@
   },
   "posts": [
     {
-      "id": "mx46eb029zoq9",
-      "createdAt": "2026-12-04T00:11:21.112Z",
-      "jitter": -0.376,
-      "status": "live",
-      "mode": "exact",
-      "exact": "2026-12-03T19:25",
-      "caption": "Video Test",
-      "media": [
-        {
-          "path": "media/mx46eb029zoq9-1-2g1rw.mp4",
-          "type": "video",
-          "w": 1178,
-          "h": 1616,
-          "t": 4.25
-        }
-      ],
-      "error": null,
-      "failedAt": null,
-      "publishNow": false,
-      "publishedAt": "2026-12-04T02:19:56.846Z",
-      "permalink": "https://www.instagram.com/reel/DggnbTkqMrz/",
-      "igMediaId": "17980615539154777"
-    },
-    {
       "id": "mx88ail266i40",
       "createdAt": "2026-12-04T00:12:52.745Z",
       "jitter": -0.506,
