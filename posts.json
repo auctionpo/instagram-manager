@@ -53,6 +53,31 @@
       ],
       "error": null,
       "failedAt": null
+    },
+    {
+      "id": "mx88ail266i40",
+      "createdAt": "2026-12-04T00:12:52.745Z",
+      "jitter": -0.506,
+      "status": "queue",
+      "mode": "interval",
+      "exact": "",
+      "caption": "",
+      "media": [
+        {
+          "path": "media/mx88ail266i40-1-8q75j.jpg",
+          "type": "image",
+          "w": 1080,
+          "h": 1347
+        },
+        {
+          "path": "media/mx88ail266i40-2-7mrco.jpg",
+          "type": "image",
+          "w": 1080,
+          "h": 1347
+        }
+      ],
+      "error": null,
+      "failedAt": null
     }
   ]
 }
